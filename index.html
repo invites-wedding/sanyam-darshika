@@ -47,8 +47,13 @@
   <div class="couple-name">Dr. Darshika</div>
   <div class="parent-line">Daughter of<br>Smt. Bhavnaben &amp; Shri Bharatbhai Kanpariya</div>
 </div>
-  <p class="hero-dates" data-reveal>Tuesday, 2 February 2027</p>
-  <img class="couple" src="couple.jpg" alt="Sanyam and Darshika" data-reveal>
+  <h2 class="small-title">Wedding Date</h2>
+<p class="hero-dates">Tuesday, 2 February 2027</p>
+
+<div id="countdown"></div>
+
+<h2 class="small-title">Bride &amp; Groom</h2>
+<img class="couple" src="couple.jpg" alt="Sanyam and Darshika">
 </div>
   <style>
   .parent-line,
@@ -174,6 +179,30 @@
   }, { once: true })
 })()
 
+</script>
+    <style>
+  .small-title { font-size: 26px; color: #96291f; margin: 24px 0 8px; text-align: center; }
+  img.couple { display: block !important; margin: 10px auto !important; }
+  #countdown { display: flex; justify-content: center; gap: 8px; margin: 14px 0; }
+  #countdown div { width: 68px; padding: 8px 0; border: 1px solid #b08a47; border-radius: 12px; font-size: 13px; text-align: center; }
+  #countdown b { display: block; font-size: 24px; color: #96291f; }
+</style>
+
+<script>
+  (function () {
+    var box = document.getElementById('countdown');
+    var wedding = new Date('2027-02-02T12:30:00+05:30');
+    function tick() {
+      var s = Math.floor((wedding - Date.now()) / 1000);
+      if (s <= 0) { box.textContent = 'The celebrations have begun!'; return; }
+      var parts = { Days: s / 86400, Hours: (s / 3600) % 24, Mins: (s / 60) % 60, Secs: s % 60 };
+      box.innerHTML = Object.keys(parts).map(function (k) {
+        return '<div><b>' + Math.floor(parts[k]) + '</b>' + k + '</div>';
+      }).join('');
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
 </script>
 </body>
 </html>
